@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>멍 VS 빵 | AI 사진과 그림 판별기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="paw" viewBox="0 0 40 40"><g fill="currentColor" stroke="none"><ellipse cx="6" cy="17" rx="4" ry="6" transform="rotate(-24 6 17)"/><ellipse cx="14" cy="9" rx="4.4" ry="6"/><ellipse cx="26" cy="9" rx="4.4" ry="6"/><ellipse cx="34" cy="17" rx="4" ry="6" transform="rotate(24 34 17)"/><path d="M9 26Q20 8 31 26C39 39 25 36 20 34C14 36 1 39 9 26"/></g></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="m3 21 5-1L21 7l-4-4L4 16zM14 6l4 4M4 16l4 4"/></symbol>
+<symbol id="pic" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 19 6-5 3 2 5-6 5 6"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M10 4q0 9 9 9-9 0-9 9 0-9-9-9 9 0 9-9ZM19 2v6m-3-3h6"/></symbol>
+</defs></svg>
+<header><h1><svg><use href="#paw"/></svg>멍 <em>VS</em> 빵</h1><div><span id="state" role="status">모델 준비 중…</span><button id="help" aria-label="이용 방법"><span>?</span>이용 방법</button></div></header>
+<div id="arena" aria-label="치와와 대 머핀">
+<div class="side left"></div><div class="side right"></div>
+<div class="ring">
+<div class="player dog"><div class="name">치와와<small>CHIHUAHUA</small></div>
+<svg class="fighter" viewBox="0 0 272 245" aria-hidden="true">
+<g stroke-width="5.5">
+<path fill="#ee4d36" d="M92 185Q52 172 21 189L43 198 29 219Q84 220 106 196"/>
+<path fill="#f33f2d" d="M80 168Q131 159 204 180Q206 215 151 236Q96 228 80 196Z"/>
+<path fill="#ac2832" stroke="none" d="M91 199Q125 223 183 207L151 232Q115 225 91 199"/>
+<path fill="#f5af56" d="M58 116C13 94 0 14 20 10Q47 5 102 59Q142 41 179 54C208 24 231 9 240 18C254 32 245 79 222 111Q247 167 212 187C173 217 78 208 55 170Q41 150 58 116Z"/>
+<path fill="#ff947f" stroke-width="4" d="M64 97Q36 90 29 34Q54 41 83 70Q71 81 64 97ZM204 70Q217 48 231 40Q231 68 217 88Z"/>
+<path fill="#ce7935" stroke="none" d="M61 127Q54 163 97 179Q142 198 211 174Q165 211 93 192Q46 175 61 127"/>
+<path fill="#ffefc9" stroke="none" d="M149 55Q160 51 170 55Q166 97 180 121C225 121 238 159 203 190Q170 207 120 195C80 176 95 126 141 125Q159 106 149 55Z"/>
+<g fill="#271b20"><ellipse cx="113" cy="119" rx="15" ry="18"/><ellipse cx="203" cy="116" rx="14" ry="17"/>
+<path d="M148 141C149 133 177 132 178 140Q165 161 148 141Z"/></g>
+<g fill="white" stroke="none"><circle cx="119" cy="113" r="6"/><circle cx="208" cy="110" r="5"/><ellipse cx="158" cy="139" rx="5" ry="2"/></g>
+<path stroke-width="7" d="M90 85Q109 90 122 97M191 94L209 80"/>
+<path d="M143 164Q159 163 164 150Q170 163 184 161"/>
+<path fill="#ff7867" d="M152 163Q166 157 172 161Q176 182 164 182Q154 181 152 163Z" stroke-width="4"/>
+<path stroke="#f07c53" stroke-width="10" d="M83 146L94 144M208 143L215 143"/>
+<path stroke="#fff0b0" d="M117 70L128 66M181 69L187 72"/>
+</g></svg></div>
+<svg class="versus" viewBox="0 0 180 148" aria-hidden="true">
+<path fill="#2d1c18" stroke-width="8" d="M15 23L53 38 72 8 95 34 163 10 149 48 175 66 148 90 164 120 110 113 87 142 67 116 14 134 25 97 4 78 27 58Z"/>
+<text x="86" y="108" text-anchor="middle" fill="#ffdc39" stroke-width="9" paint-order="stroke" transform="rotate(-9 86 77) skewX(-5)">VS</text>
+</svg>
+<div class="player muffin">
+<svg class="fighter" viewBox="0 0 272 245" aria-hidden="true">
+<g stroke-width="5.5">
+<path fill="#85bcfc" d="M39 124L62 211Q132 240 208 211L232 124Z"/>
+<path fill="#4d84e3" stroke="none" d="M45 133L64 209Q106 226 146 222Q202 209 208 132Z"/>
+<path stroke="#2e539d" stroke-width="7" d="M72 146L84 201M103 148L109 211M136 148V214M169 148L164 211M200 146L188 202"/>
+<path fill="#f6ac4c" d="M29 151C3 143 4 95 30 80Q29 48 68 44Q82 19 113 26Q153 3 179 32Q217 32 227 71Q255 80 250 112C270 146 234 167 210 156Q188 177 161 161Q125 179 100 161Q75 173 55 155Q42 161 29 151Z"/>
+<path fill="#c76a34" stroke="none" d="M23 132Q56 156 93 142C163 158 225 140 231 81Q251 90 246 116Q263 149 210 151Q189 171 160 156Q123 174 101 156Q73 168 57 151Q28 158 23 132"/>
+<path stroke="#ffe492" stroke-width="11" d="M47 76Q49 62 67 61M96 43L105 42M131 35Q144 28 155 34"/>
+<g fill="#61332a" stroke-width="4">
+<path d="M78 56Q92 40 100 61Q86 73 78 56ZM120 65Q101 49 129 43Q146 64 120 65ZM179 45Q198 39 202 58Q178 74 179 45ZM208 94Q223 70 231 94Q220 109 208 94ZM44 104Q49 89 60 106Q55 123 44 104ZM184 131Q195 114 204 138Q183 150 184 131Z"/></g>
+<g fill="#2d1c18"><ellipse cx="83" cy="107" rx="12" ry="15"/><ellipse cx="156" cy="107" rx="13" ry="16"/></g>
+<g stroke="none" fill="white"><circle cx="79" cy="102" r="5"/><circle cx="151" cy="102" r="5"/></g>
+<path stroke-width="7" d="M74 78L98 88M141 86L166 73"/>
+<path d="M107 137Q120 122 133 137M57 128L68 129M168 130L176 129"/>
+<path stroke="#f6785d" stroke-width="10" d="M57 128L68 129M168 130L176 129"/>
+</g></svg>
+<div class="name">머핀<small>MUFFIN</small></div></div>
+</div></div>
+<main>
+<div class="tabs" role="tablist" aria-label="판별 방식">
+<button role="tab" id="photoTab" aria-selected="true" aria-controls="photoPanel"><svg><use href="#pic"/></svg>사진 업로드</button>
+<button role="tab" id="drawTab" aria-selected="false" aria-controls="drawPanel"><svg><use href="#pen"/></svg>그림판</button>
+</div>
+<section class="photo" role="tabpanel" id="photoPanel" aria-labelledby="photoTab">
+
+<div class="pick" role="group" aria-label="목표 선택"><strong>도전할 대상을 골라주세요</strong><button data-choice="dog" aria-pressed="false">치와와</button><button data-choice="muffin" aria-pressed="false">머핀</button></div>
+<input hidden type="file" id="file" accept="image/jpeg,image/png,image/webp">
+<button id="drop" class="stage"><span id="placeholder"><svg><use href="#upload"/></svg><strong>먼저 위에서 목표를 선택하세요</strong><small>JPG　 PNG　 WEBP</small></span><img hidden id="preview" alt="선택한 사진"></button>
+<div hidden id="tools" class="bar"><button id="choose"><svg><use href="#pic"/></svg>사진 변경</button><button id="reset">사진 지우기</button></div>
+<button disabled id="classify" class="action"><svg><use href="#spark"/></svg>사진 판별하기</button>
+<div class="result" id="photoResult" aria-live="polite"></div>
+<button class="next action" hidden>다시 도전하기 ↻</button>
+</section>
+<section hidden class="draw" role="tabpanel" id="drawPanel" aria-labelledby="drawTab">
+
+<div class="pick" role="group" aria-label="목표 선택"><strong>도전할 대상을 골라주세요</strong><button data-choice="dog" aria-pressed="false">치와와</button><button data-choice="muffin" aria-pressed="false">머핀</button></div>
+<div class="stage paper"><canvas width="920" height="540" id="board" aria-label="검은색 펜으로 그리는 그림판"></canvas><span id="hint">먼저 위에서 목표를 선택하세요</span></div>
+<div class="bar"><label><i></i>굵기<input type="range" id="width" min="2" max="20" value="6"><output id="size">6</output></label><button id="undo" aria-label="한 획 되돌리기">↶ 되돌리기</button><button id="clear">전체 지우기</button></div>
+<button disabled id="judge" class="action"><svg><use href="#spark"/></svg>그림 판별하기</button>
+<div class="result" id="drawResult" aria-live="polite"></div>
+<button class="next action" hidden>다시 도전하기 ↻</button>
+</section>
+<p id="notice" role="alert" hidden></p>
+</main><footer>AI와 선택이 같으면 1점!　사진과 그림은 브라우저에서만 처리해요.</footer>
+<dialog id="guide"><form method="dialog"><button aria-label="닫기">×</button></form><h2>이용 방법</h2>
+<p>먼저 <b>치와와</b>나 <b>머핀</b>을 선택한 뒤 사진을 올리거나 그림을 그려요. 목표를 바꾸려면 사진이나 그림을 지워주세요.</p>
+<p>AI의 선택과 목표가 같으면 <b>1점</b>을 얻어요. 두 탭의 점수는 합쳐서 이 브라우저에 저장돼요.</p>
+<button id="zero">누적 점수 초기화</button></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+<script src="script.js"></script>
+</body></html>
