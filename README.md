@@ -8,6 +8,7 @@
 2. Live Server 확장 프로그램을 설치한 뒤 `index.html`을 우클릭하고 **Open with Live Server**를 선택합니다.
 3. 브라우저에서 모델 준비가 끝나면 치와와와 머핀 중 그릴 대상을 선택합니다.
 4. https://fbqudwo04.github.io/myproject/
+
 모델과 라이브러리를 온라인으로 불러오므로 인터넷 연결이 필요합니다. 별도의 모델 폴더나 API 키는 필요하지 않습니다. GitHub Pages로 실행할 때는 네 파일을 같은 폴더에 올리고 해당 폴더를 배포합니다.
 
 ## 사용 방법
