@@ -4,18 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
-<title>멍 VS 빵 | AI 사진과 그림 판별기</title>
+<title>멍 과 빵 AI의 선택은?</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="paw" viewBox="0 0 40 40"><g fill="currentColor" stroke="none"><ellipse cx="6" cy="17" rx="4" ry="6" transform="rotate(-24 6 17)"/><ellipse cx="14" cy="9" rx="4.4" ry="6"/><ellipse cx="26" cy="9" rx="4.4" ry="6"/><ellipse cx="34" cy="17" rx="4" ry="6" transform="rotate(24 34 17)"/><path d="M9 26Q20 8 31 26C39 39 25 36 20 34C14 36 1 39 9 26"/></g></symbol>
-<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
-<symbol id="pen" viewBox="0 0 24 24"><path d="m3 21 5-1L21 7l-4-4L4 16zM14 6l4 4M4 16l4 4"/></symbol>
-<symbol id="pic" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 19 6-5 3 2 5-6 5 6"/></symbol>
 <symbol id="spark" viewBox="0 0 24 24"><path d="M10 4q0 9 9 9-9 0-9 9 0-9-9-9 9 0 9-9ZM19 2v6m-3-3h6"/></symbol>
 </defs></svg>
-<header><h1><svg><use href="#paw"/></svg>멍 <em>VS</em> 빵</h1><div><span id="state" role="status">모델 준비 중…</span><button id="help" aria-label="이용 방법"><span>?</span>이용 방법</button></div></header>
+<header><h1><svg><use href="#paw"/></svg>멍 <em>VS</em> 빵 <span>어떤것이 진짜인가 판별하기</span></h1><div><span id="state" role="status">모델 준비 중…</span><button id="help" aria-label="이용 방법"><span>?</span>이용 방법</button></div></header>
 <div id="arena" aria-label="치와와 대 머핀">
 <div class="side left"></div><div class="side right"></div>
 <div class="ring">
@@ -62,23 +59,9 @@
 <div class="name">머핀<small>MUFFIN</small></div></div>
 </div></div>
 <main>
-<div class="tabs" role="tablist" aria-label="판별 방식">
-<button role="tab" id="photoTab" aria-selected="true" aria-controls="photoPanel"><svg><use href="#pic"/></svg>사진 업로드</button>
-<button role="tab" id="drawTab" aria-selected="false" aria-controls="drawPanel"><svg><use href="#pen"/></svg>그림판</button>
-</div>
-<section class="photo" role="tabpanel" id="photoPanel" aria-labelledby="photoTab">
+<section id="drawPanel" aria-label="그림판">
 
-<div class="pick" role="group" aria-label="목표 선택"><strong>도전할 대상을 골라주세요</strong><button data-choice="dog" aria-pressed="false">치와와</button><button data-choice="muffin" aria-pressed="false">머핀</button></div>
-<input hidden type="file" id="file" accept="image/jpeg,image/png,image/webp">
-<button id="drop" class="stage"><span id="placeholder"><svg><use href="#upload"/></svg><strong>먼저 위에서 목표를 선택하세요</strong><small>JPG　 PNG　 WEBP</small></span><img hidden id="preview" alt="선택한 사진"></button>
-<div hidden id="tools" class="bar"><button id="choose"><svg><use href="#pic"/></svg>사진 변경</button><button id="reset">사진 지우기</button></div>
-<button disabled id="classify" class="action"><svg><use href="#spark"/></svg>사진 판별하기</button>
-<div class="result" id="photoResult" aria-live="polite"></div>
-<button class="next action" hidden>다시 도전하기 ↻</button>
-</section>
-<section hidden class="draw" role="tabpanel" id="drawPanel" aria-labelledby="drawTab">
-
-<div class="pick" role="group" aria-label="목표 선택"><strong>도전할 대상을 골라주세요</strong><button data-choice="dog" aria-pressed="false">치와와</button><button data-choice="muffin" aria-pressed="false">머핀</button></div>
+<div class="pick" role="group" aria-label="목표 선택"><strong>자신이 생각하는 대상을 골라주세요</strong><button data-choice="dog" aria-pressed="false">치와와</button><button data-choice="muffin" aria-pressed="false">머핀</button></div>
 <div class="stage paper"><canvas width="920" height="540" id="board" aria-label="검은색 펜으로 그리는 그림판"></canvas><span id="hint">먼저 위에서 목표를 선택하세요</span></div>
 <div class="bar"><label><i></i>굵기<input type="range" id="width" min="2" max="20" value="6"><output id="size">6</output></label><button id="undo" aria-label="한 획 되돌리기">↶ 되돌리기</button><button id="clear">전체 지우기</button></div>
 <button disabled id="judge" class="action"><svg><use href="#spark"/></svg>그림 판별하기</button>
@@ -86,10 +69,10 @@
 <button class="next action" hidden>다시 도전하기 ↻</button>
 </section>
 <p id="notice" role="alert" hidden></p>
-</main><footer>AI와 선택이 같으면 1점!　사진과 그림은 브라우저에서만 처리해요.</footer>
+</main><footer>AI와 선택이 같으면 1점!　그림은 브라우저에서만 처리해요.</footer>
 <dialog id="guide"><form method="dialog"><button aria-label="닫기">×</button></form><h2>이용 방법</h2>
-<p>먼저 <b>치와와</b>나 <b>머핀</b>을 선택한 뒤 사진을 올리거나 그림을 그려요. 목표를 바꾸려면 사진이나 그림을 지워주세요.</p>
-<p>AI의 선택과 목표가 같으면 <b>1점</b>을 얻어요. 두 탭의 점수는 합쳐서 이 브라우저에 저장돼요.</p>
+<p>먼저 <b>치와와</b>나 <b>머핀</b>을 선택한 뒤 그림을 그려요. 목표를 바꾸려면 그림을 지워주세요.</p>
+<p>AI의 선택과 목표가 같으면 <b>1점</b>을 얻어요. 누적 점수는 이 브라우저에 저장돼요.</p>
 <button id="zero">누적 점수 초기화</button></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>

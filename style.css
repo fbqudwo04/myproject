@@ -39,17 +39,17 @@ em{color:#ff6324;font:italic 23px BH;transform:rotate(-6deg)}
 #arena[data-winner=dog] .dog .fighter,#arena[data-winner=muffin] .muffin .fighter{transform:scale(1.16);filter:drop-shadow(0 0 8px #ffe987)}
 #arena[data-winner=dog] .dog .name:before,#arena[data-winner=muffin] .muffin .name:before{content:'WIN!';position:absolute;top:-36px;left:50%;transform:translateX(-50%);font:italic 26px BH;color:#ffe234;text-shadow:0 3px var(--ink)}
 main,dialog{background:white;border:2.5px solid var(--ink);border-radius:23px;box-shadow:4px 5px var(--ink);width:min(720px,91%);margin:32px auto 0;padding:22px 26px 26px}
-.tabs{display:flex;padding:4px;background:#f4efe7;gap:5px;border-radius:16px}
-.tabs button{width:50%;padding:11px 0;border-radius:12px;font-weight:800}
-.tabs [aria-selected=true]{background:var(--ink);color:#fff9e9}
-.tabs [aria-selected=true] svg{color:#ffb54c}
+
+
+
+
 .classes{font-size:13px;text-align:center;color:#79685d;margin:16px 0}
 .classes span{font-weight:bold;color:#4c372e}
 .stage{width:100%;height:clamp(172px,24vh,255px);border:2px dashed #d9b695;display:grid;place-items:center;position:relative;padding:0;overflow:hidden;border-radius:16px;background:#fffaf3}
-#drop:hover,#drop.over{background:#ffefd5;border-color:#ff8330}
-#placeholder svg{width:49px;height:49px;padding:12px;border-radius:15px;background:#ffe0bb;display:block;margin:0 auto 12px}
+
+
 small{display:block;font-size:13px;margin-top:6px;font-weight:500;color:#736558}
-#preview,canvas{position:absolute;width:100%;height:100%;inset:0;object-fit:contain}
+canvas{position:absolute;width:100%;height:100%;inset:0;object-fit:contain}
 .paper{height:auto;aspect-ratio:46/27;border:1.6px solid #ccb8a5;background:radial-gradient(#e9dbc9 1px,transparent 1.25px) center/17px 17px}
 canvas{touch-action:none;cursor:crosshair}
 #hint{color:#7a6759;pointer-events:none;font-size:15px;background:white;padding:6px}
@@ -83,7 +83,7 @@ header{height:57px}h1{font-size:23px}h1 svg{width:26px;height:26px}em{font-size:
 .name small{display:none}.fighter{height:71%;width:88%}.versus{width:21%}
 #arena[data-winner] .name:before{display:none}
 main{padding:14px 15px 20px;margin-top:22px}
-.tabs button{font-size:14px}.stage{font-size:14px}
+.stage{font-size:14px}
 .bar,label{gap:5px}.bar,.bar button{font-size:12px}.bar button{padding:5px}
 .action{font-size:16px;padding:12px}.classes{margin:13px 0}
 footer{font-size:12px;max-width:345px;padding:0 10px}
@@ -103,9 +103,9 @@ footer{font-size:12px;max-width:345px;padding:0 10px}
 .pick button[aria-pressed=true]:after{content:'✓';font-weight:900}
 .pick button:hover:enabled{border-color:var(--ink)}
 .badge{width:40px;height:36px}
-.stage:disabled{opacity:1}
-#drop:disabled:hover{background:#fffaf3;border-color:#d9b695}
-#drop:disabled:has(img:not([hidden])){cursor:default}
+
+
+
 .rating{background:#fff4db;border:1.5px solid #eac795;border-radius:15px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;margin:17px 0 7px}
 .rating b{font-size:19px}.rating small{margin:0}
 #zero{font-size:14px;text-decoration:underline}
@@ -220,3 +220,16 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  */
+
+h1 span{font-size:21px;line-height:1.15;margin-left:8px;white-space:nowrap}
+@media(max-width:700px){
+  h1 span{font-size:16px;margin-left:2px}
+  #state{position:absolute;top:100%;right:12px;background:var(--cream)}
+}
+@media(max-width:420px){
+  header{height:72px}
+  h1{flex-wrap:wrap;row-gap:3px}
+  h1 span{width:100%;margin:0;font-size:15px}
+}
+
+.pick{margin-top:0}
